@@ -1,12 +1,10 @@
-import{readdirSync,readFileSync,writeFileSync}from"node:fs";
-const dir=process.env.MAKEFUN_INPUT_DIR||"/input";
-const out=process.env.MAKEFUN_OUTPUT_DIR||"/output";
-const name=readdirSync(dir)[0];
-const text=readFileSync(dir+"/"+name);
-const answer=Buffer.from(text);
-for(let i=0;i<answer.length;i++){
-  const byte=answer[i];
-  if(byte>64&&byte<91)answer[i]=byte+32;
-  else if(byte>96&&byte<123)answer[i]=byte-32;
+// A small program: read the input, solve the problem, print the answer. Every function takes plain values and
+// returns plain values, so each can be tested on its own.
+
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname, basename, resolve } from 'node:path';
+const INPUT = process.env.INPUT_DIR ?? '/input';
+for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
+  const path = resolve(join(INPUT, name));
+  writeFileSync(path.replace(/in/g, 'out'), readFileSync(path).map(c=>(c|32)-97>>>0<26?c^32:c));
 }
-writeFileSync(out+"/"+name.slice(0,-3)+".out",answer);
