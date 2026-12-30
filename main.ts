@@ -1,9 +1,3 @@
-// returns plain values, so each can be tested on its own.
-
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { join, dirname, basename, resolve } from 'node:path';
-const INPUT = process.env.INPUT_DIR ?? '/input';
-for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
-  const path = resolve(join(INPUT, name));
-  console.log(basename(path), writeFileSync(path.split('in').join('out'), readFileSync(path).map(c=>(c|32)%97<26?c^32:c)));
-}
+import{readFileSync as r,writeFileSync as w,readdirSync as d}from'fs'
+let n=d('/input')[0]
+w('/output/'+n.slice(0,-2)+'out',r('/input/'+n).map(b=>(b|32)-97>>>0<26?b^32:b))
